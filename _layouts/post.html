@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">{{ page.date | date: "%-d %b %Y" }}{% for tag in page.tags %} · #{{ tag }}{% endfor %}</p>
+  {% if page.abstract %}<p class="abstract">{{ page.abstract }}</p>{% endif %}
+  {{ content }}
+</article>

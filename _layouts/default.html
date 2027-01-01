@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.abstract | default: site.description | strip_html | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  {% if page.math %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="{{ '/' | relative_url }}">shayan:~$</a>
+    <nav>
+      <a href="{{ '/posts/' | relative_url }}">posts</a>
+      <a href="{{ '/about/' | relative_url }}">about</a>
+      <a href="{{ '/resume.pdf' | relative_url }}">cv</a>
+      <button id="theme" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </header>
+  <main>{{ content }}</main>
+  <footer>
+    <a href="mailto:{{ site.author.email }}">email</a>
+    <a href="{{ site.author.linkedin }}">linkedin</a>
+    <a href="{{ site.author.github }}">github</a>
+  </footer>
+  <script>
+    document.getElementById('theme').onclick = function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme
+        ? root.dataset.theme === 'dark'
+        : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    };
+  </script>
+</body>
+</html>
