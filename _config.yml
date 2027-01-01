@@ -8,7 +8,7 @@ permalink: /posts/:title/
 author:
   name: "Shayan Amir Shahkarami"
   tagline: "M.Sc. Student in Data & Computer Science, Heidelberg University"
-  avatar: ""   # e.g. /assets/img/avatar.jpg
+  avatar: "/assets/img/shayans_foto.jpg" # e.g. /assets/img/avatar.jpg
   email: "amirshahkaramishayan@gmail.com"
   github: "https://github.com/shayantrix"
   linkedin: "https://linkedin.com/in/shayan-amir-shahkarami-0465301bb"
