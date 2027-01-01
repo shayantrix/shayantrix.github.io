@@ -1,0 +1,14 @@
+{% for post in site.posts %}
+<section class="card">
+  <p class="meta">{{ post.date | date: "%-d %b %Y" }}{% for tag in post.tags %} · #{{ tag }}{% endfor %}</p>
+  <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+  <p>{{ post.abstract | default: post.excerpt | strip_html }}</p>
+  {% if post.figures %}
+  <div class="thumbs">
+    {% for fig in post.figures limit: 3 %}
+    <a href="{{ post.url | relative_url }}"><img src="{{ fig | relative_url }}" alt="Figure from {{ post.title | escape }}" loading="lazy"></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
